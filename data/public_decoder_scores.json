@@ -1,0 +1,111 @@
+{
+  "dataset": {
+    "publisher": "Google Quantum AI",
+    "release": "2026 Willow surface-code data, Zenodo record 18896801, v2.0.0",
+    "doi": "10.5281/zenodo.18896801",
+    "license": "CC BY 4.0",
+    "archive_size": "7.8 GB",
+    "archive_downloaded_by_qcore": false,
+    "source": "https://zenodo.org/records/18896801"
+  },
+  "scoring_source": {
+    "publisher": "ZKSF",
+    "url": "https://www.zksf.org/quantum-error-correction/ranking/",
+    "type": "third-party scoring of public Google data and published decoder outputs",
+    "independently_verified_by_qcore": false,
+    "method_note": "The source says same shots and the Willow papers' own scoring method. Q-CORE transcribes displayed counts; it has not accessed per-shot records."
+  },
+  "experiments": [
+    {
+      "id": "WILLOW-2026-D3-VAL",
+      "distance": 3,
+      "shots": 1440000,
+      "split": "validation",
+      "basis": "source page does not specify in the summary table",
+      "results": [
+        {
+          "decoder": "AlphaQubit 2",
+          "wrong_calls": 355369,
+          "training_access": "trained_on_chip"
+        },
+        {
+          "decoder": "Z-QEC Platinum",
+          "wrong_calls": 360135,
+          "training_access": "public_release_only"
+        },
+        {
+          "decoder": "Z-QEC Gold",
+          "wrong_calls": 363104,
+          "training_access": "public_release_only"
+        },
+        {
+          "decoder": "Z-QEC Gold no chip data",
+          "wrong_calls": 381922,
+          "training_access": "no_chip_data"
+        },
+        {
+          "decoder": "Tesseract SI1000",
+          "wrong_calls": 390165,
+          "training_access": "no_chip_data"
+        },
+        {
+          "decoder": "Sparse Blossom SI1000",
+          "wrong_calls": 411382,
+          "training_access": "no_chip_data"
+        }
+      ]
+    },
+    {
+      "id": "WILLOW-2026-D5-VAL-SAMPLE",
+      "distance": 5,
+      "shots": 9600,
+      "split": "validation sample",
+      "basis": "both bases, four patches; 150 shots from each of 64 runs, 10\u2013150 rounds",
+      "results": [
+        {
+          "decoder": "AlphaQubit 2",
+          "wrong_calls": 1048,
+          "training_access": "trained_on_chip"
+        },
+        {
+          "decoder": "Z-QEC Platinum",
+          "wrong_calls": 1097,
+          "training_access": "chip_tuned"
+        },
+        {
+          "decoder": "Z-QEC Gold",
+          "wrong_calls": 1097,
+          "training_access": "published_noise_file_plus_chip_data"
+        },
+        {
+          "decoder": "Tesseract calibrated",
+          "wrong_calls": 1154,
+          "training_access": "chip_calibrated"
+        },
+        {
+          "decoder": "Z-QEC Gold no chip data",
+          "wrong_calls": 1233,
+          "training_access": "no_chip_data"
+        },
+        {
+          "decoder": "Tesseract SI1000",
+          "wrong_calls": 1321,
+          "training_access": "no_chip_data"
+        },
+        {
+          "decoder": "Sparse Blossom SI1000",
+          "wrong_calls": 1593,
+          "training_access": "no_chip_data"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "These are third-party reported scores, not Q-CORE raw-data reproductions.",
+    "d5 table is a sample of validation shots; source warns its rates differ from all-validation-shot tables.",
+    "d3 table is all 1,440,000 d3 validation shots.",
+    "Different training access (chip-trained, chip-tuned, published-noise-only, no chip data) must be stratified.",
+    "Wrong calls are a source-reported count; the exact per-shot dependence and run clustering are not provided here, so Wilson intervals are illustrative binomial intervals only.",
+    "No cross-distance or universal decoder ranking is inferred."
+  ]
+}

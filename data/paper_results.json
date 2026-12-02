@@ -1,0 +1,55 @@
+{
+  "paper_id": "NATURE-2026-RL-QEC",
+  "title": "Reinforcement learning control of quantum error correction",
+  "authors": "Sivak et al.",
+  "journal": "Nature",
+  "volume": 655,
+  "pages": "879\u2013884",
+  "published": "2026-07-08",
+  "doi": "10.1038/s41586-026-10759-2",
+  "primary_source": "https://www.nature.com/articles/s41586-026-10759-2",
+  "cross_check_sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/42420457/",
+    "https://research.google/pubs/reinforcement-learning-control-of-quantum-error-correction/"
+  ],
+  "experimental_platform": "Google Willow superconducting processor",
+  "experiment": "quantum memory with repetitive QEC cycles",
+  "codes": [
+    {
+      "code": "surface_code",
+      "distance": 7,
+      "decoder": "AlphaQubit 2 neural-network decoder",
+      "metric": "average logical error per cycle",
+      "estimate": 0.000772,
+      "standard_uncertainty": 9e-06,
+      "reported_notation": "7.72(9) \u00d7 10^-4",
+      "bases": "average of X and Z logical bases"
+    },
+    {
+      "code": "colour_code",
+      "distance": 5,
+      "decoder": "Tesseract most-likely-error decoder",
+      "metric": "average logical error per cycle",
+      "estimate": 0.00819,
+      "standard_uncertainty": 0.00014,
+      "reported_notation": "8.19(14) \u00d7 10^-3",
+      "bases": "not specified in abstract excerpt"
+    }
+  ],
+  "other_claims": [
+    {
+      "claim": "logical stability improvement against injected drift",
+      "factor": 3.5,
+      "context": "surface-code experiment; system-level RL and complementary decoder steering"
+    },
+    {
+      "claim": "additional LER suppression from RL fine-tuning",
+      "fraction": 0.2,
+      "context": "after traditional calibration and human-expert tuning; reported about 20%"
+    }
+  ],
+  "data_availability": "Zenodo DOI 10.5281/zenodo.17566521; version-specific releases include v1.0.0 (127.8 MB) and v2.0.0 (7.8 GB)",
+  "code_availability": "Custom code proprietary; mathematical RL algorithm description in Supplementary Information section VIII",
+  "evidence_status": "E2_PAPER_REPORTED_NOT_RAW_DATA_REPRODUCED",
+  "notes": "Numbers are transcribed from the published paper, not recalculated from raw experimental shots. Uncertainty notation is interpreted as the parenthetical final-digit uncertainty."
+}

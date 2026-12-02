@@ -1,0 +1,32 @@
+[
+  {
+    "dataset_version": "2.0.0",
+    "doi": "10.5281/zenodo.18896801",
+    "record_url": "https://zenodo.org/records/18896801",
+    "file": "google_reinforcement_learning_qec.zip",
+    "reported_size_bytes": 8375186227,
+    "reported_size": "7.8 GB",
+    "md5": "ca54323082fcd0e3671d5b90ce45d85c",
+    "license": "CC BY 4.0",
+    "surface_code_data_collected": "2026",
+    "colour_code_data_collected": "2025",
+    "role": "PRIMARY_TARGET_FOR_PAPER_REPRODUCTION",
+    "status": "PENDING_DOWNLOAD",
+    "note": "Latest release. Large archive; require disk preflight and streaming download."
+  },
+  {
+    "dataset_version": "1.0.0",
+    "doi": "10.5281/zenodo.17566522",
+    "record_url": "https://zenodo.org/records/17566522",
+    "file": "google_reinforcement_learning_qec.zip",
+    "reported_size_bytes": 134008627,
+    "reported_size": "127.8 MB",
+    "md5": "31de3a1130689afddc384e59fec4d1bd",
+    "license": "CC BY 4.0",
+    "surface_code_data_collected": "2025",
+    "colour_code_data_collected": "2025",
+    "role": "SMALLER_LEGACY_DATASET_NOT_FULL_2026_SURFACE_CODE_RELEASE",
+    "status": "PENDING_DOWNLOAD",
+    "note": "Distance-5 surface-code and colour-code memory experiment data; not a substitute for v2.0.0."
+  }
+]

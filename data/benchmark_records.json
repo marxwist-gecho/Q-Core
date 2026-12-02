@@ -1,0 +1,61 @@
+[
+  {
+    "record_id": "R1-QUARANTINED",
+    "status": "QUARANTINED",
+    "platform": "Superconducting",
+    "device": "Legacy v3.3 record: Google surface-code / colour-code source mismatch",
+    "logical_task": "UNRESOLVED",
+    "qec_mode": "memory",
+    "postselection": "unknown",
+    "metric": "logical_error_per_cycle",
+    "unit": "probability/cycle",
+    "protocol_id": "UNVERIFIED",
+    "evidence_level": "E0",
+    "source_url": "",
+    "source_type": "unverified_legacy_summary",
+    "primary_source_verified": false,
+    "raw_observations_available": false,
+    "notes": "v3.3 record had a device/task mismatch and a note citing a colour-code result while describing a surface-code experiment. No numeric value is carried forward."
+  },
+  {
+    "record_id": "R2-RETAINED-QUALITATIVE",
+    "status": "QUALITATIVE_ONLY",
+    "platform": "Neutral atom",
+    "device": "Infleqtion neutral-atom system",
+    "logical_task": "tested logical Bell preparation and random circuits",
+    "qec_mode": "logical_gate",
+    "postselection": "task-specific methods must be checked",
+    "metric": "total_variation_distance",
+    "unit": "TVD",
+    "protocol_id": "infleqtion_gottesman_benchmark_2025",
+    "evidence_level": "E2",
+    "source_url": "https://www.nature.com/articles/s41534-025-01043-4",
+    "source_type": "peer_reviewed_paper_summary",
+    "primary_source_verified": false,
+    "raw_observations_available": false,
+    "reported_values": {
+      "physical_tvd": 0.105,
+      "logical_tvd": 0.007,
+      "reported_reduction_factor": 15.0
+    },
+    "notes": "Retained as a reported result only. Not eligible for a general logical-error leaderboard: TVD is not interchangeable with logical error per cycle, and task/method details require primary-method verification."
+  },
+  {
+    "record_id": "R3-QUARANTINED",
+    "status": "QUARANTINED",
+    "platform": "Superconducting",
+    "device": "Rigetti Ankaa-2 + FPGA decoder",
+    "logical_task": "8-qubit stability experiment; repeated decoding rounds",
+    "qec_mode": "memory",
+    "postselection": "unknown",
+    "metric": "logical_error_probability",
+    "unit": "probability after experiment",
+    "protocol_id": "rigetti_ankaa2_realtime_decoder_2026",
+    "evidence_level": "E0",
+    "source_url": "https://www.nature.com/articles/s41467-026-73331-6",
+    "source_type": "peer_reviewed_paper_abstract",
+    "primary_source_verified": false,
+    "raw_observations_available": false,
+    "notes": "v3.3 contained an illustrative successes/trials complement that was explicitly not extracted from raw observations. It is removed; qualitative publication claims remain in the research register only."
+  }
+]

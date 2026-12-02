@@ -1,0 +1,16 @@
+[
+  {
+    "group": {
+      "metric": "logical_error_per_cycle",
+      "unit": "probability/cycle",
+      "task": "surface-code memory simulation",
+      "protocol_id": "demo_protocol_v1"
+    },
+    "n": 3,
+    "mean": 0.019666666666666666,
+    "evidence_statuses": [
+      "IMPORTED_UNVERIFIED"
+    ],
+    "interpretation": "descriptive only; imported records are not automatically verified"
+  }
+]

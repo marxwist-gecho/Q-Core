@@ -1,0 +1,8 @@
+{
+  "dataset_id": "DEMO-SYNTHETIC-001",
+  "rows_imported": 3,
+  "source_sha256": "70e4daa052b012c14af0fc1acaa05318dcab7f63523e5d0ea5ff3c76a4ae0944",
+  "evidence_status": "IMPORTED_UNVERIFIED",
+  "output": "reports/demo_normalized.json",
+  "warning": "Import normalization is not independent source verification."
+}

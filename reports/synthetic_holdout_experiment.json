@@ -1,0 +1,46 @@
+{
+  "code": "7-bit repetition memory",
+  "scope": "synthetic independent site-dependent bit-flip noise",
+  "calibration_profile": [
+    0.02,
+    0.04,
+    0.07,
+    0.11,
+    0.16,
+    0.22,
+    0.28
+  ],
+  "fitted_site_error_rates": [
+    0.02006959860802784,
+    0.040209195816083676,
+    0.06912861742765145,
+    0.10670786584268314,
+    0.1613467730645387,
+    0.22066558668826625,
+    0.28020439591208174
+  ],
+  "calibration_shots": 50000,
+  "holdout_profile": [
+    0.02,
+    0.04,
+    0.07,
+    0.11,
+    0.16,
+    0.22,
+    0.28
+  ],
+  "holdout_shots": 100000,
+  "holdout": {
+    "weighted_map": {
+      "logical_failures": 196,
+      "shots": 100000,
+      "logical_error_rate": 0.00196
+    },
+    "uniform_min_weight": {
+      "logical_failures": 441,
+      "shots": 100000,
+      "logical_error_rate": 0.00441
+    }
+  },
+  "warning": "Synthetic repetition-code study only; calibrated priors estimated from synthetic labelled calibration data. Not Willow data or hardware validation."
+}

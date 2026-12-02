@@ -1,0 +1,15 @@
+{
+  "dataset_version": "2.0.0",
+  "doi": "10.5281/zenodo.18896801",
+  "record_url": "https://zenodo.org/records/18896801",
+  "file": "google_reinforcement_learning_qec.zip",
+  "reported_size_bytes": 8375186227,
+  "reported_size": "7.8 GB",
+  "md5": "ca54323082fcd0e3671d5b90ce45d85c",
+  "license": "CC BY 4.0",
+  "surface_code_data_collected": "2026",
+  "colour_code_data_collected": "2025",
+  "role": "PRIMARY_TARGET_FOR_PAPER_REPRODUCTION",
+  "status": "PENDING_DOWNLOAD",
+  "note": "Latest release. Large archive; require disk preflight and streaming download."
+}

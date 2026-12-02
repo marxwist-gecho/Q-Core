@@ -1,0 +1,29 @@
+{
+  "paper": "Reinforcement learning control of quantum error correction",
+  "doi": "10.1038/s41586-026-10759-2",
+  "results": [
+    {
+      "code": "surface_code",
+      "distance": 7,
+      "decoder": "AlphaQubit 2 neural-network decoder",
+      "logical_error_per_cycle": 0.000772,
+      "reported_standard_uncertainty": 9e-06,
+      "relative_uncertainty": 0.011658031088082901,
+      "evidence": "paper-reported; not independently recomputed from raw shots"
+    },
+    {
+      "code": "colour_code",
+      "distance": 5,
+      "decoder": "Tesseract most-likely-error decoder",
+      "logical_error_per_cycle": 0.00819,
+      "reported_standard_uncertainty": 0.00014,
+      "relative_uncertainty": 0.017094017094017092,
+      "evidence": "paper-reported; not independently recomputed from raw shots"
+    }
+  ],
+  "drift_stability_factor_reported": 3.5,
+  "rl_finetuning_additional_suppression_reported": 0.2,
+  "cross_code_ranking": "PROHIBITED: different code family, distance and decoder",
+  "raw_data_reproduction": "NOT_PERFORMED",
+  "mcoin_decision": "PAPER_RESULT_TRANSCRIPTION_VALIDATED_RAW_DATA_PENDING"
+}

@@ -1,0 +1,218 @@
+{
+  "dataset": {
+    "publisher": "Google Quantum AI",
+    "release": "2026 Willow surface-code data, Zenodo record 18896801, v2.0.0",
+    "doi": "10.5281/zenodo.18896801",
+    "license": "CC BY 4.0",
+    "archive_size": "7.8 GB",
+    "archive_downloaded_by_qcore": false,
+    "source": "https://zenodo.org/records/18896801"
+  },
+  "scoring_source": {
+    "publisher": "ZKSF",
+    "url": "https://www.zksf.org/quantum-error-correction/ranking/",
+    "type": "third-party scoring of public Google data and published decoder outputs",
+    "independently_verified_by_qcore": false,
+    "method_note": "The source says same shots and the Willow papers' own scoring method. Q-CORE transcribes displayed counts; it has not accessed per-shot records."
+  },
+  "experiments": [
+    {
+      "experiment_id": "WILLOW-2026-D3-VAL",
+      "distance": 3,
+      "shots": 1440000,
+      "split": "validation",
+      "rows": [
+        {
+          "decoder": "AlphaQubit 2",
+          "training_access": "trained_on_chip",
+          "wrong_calls": 355369,
+          "shots": 1440000,
+          "error_rate": 0.24678402777777778,
+          "error_percent": 24.678402777777777,
+          "wilson_95": [
+            0.2460805215501825,
+            0.24748888500000515
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Z-QEC Platinum",
+          "training_access": "public_release_only",
+          "wrong_calls": 360135,
+          "shots": 1440000,
+          "error_rate": 0.25009375,
+          "error_percent": 25.009375,
+          "wilson_95": [
+            0.2493870878305161,
+            0.2508017455056053
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Z-QEC Gold",
+          "training_access": "public_release_only",
+          "wrong_calls": 363104,
+          "shots": 1440000,
+          "error_rate": 0.2521555555555556,
+          "error_percent": 25.215555555555557,
+          "wilson_95": [
+            0.2514469552648665,
+            0.2528654781819216
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Z-QEC Gold no chip data",
+          "training_access": "no_chip_data",
+          "wrong_calls": 381922,
+          "shots": 1440000,
+          "error_rate": 0.2652236111111111,
+          "error_percent": 26.52236111111111,
+          "wilson_95": [
+            0.26450321275897,
+            0.2659452620763411
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Tesseract SI1000",
+          "training_access": "no_chip_data",
+          "wrong_calls": 390165,
+          "shots": 1440000,
+          "error_rate": 0.2709479166666667,
+          "error_percent": 27.09479166666667,
+          "wilson_95": [
+            0.2702226079645299,
+            0.271674447440746
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Sparse Blossom SI1000",
+          "training_access": "no_chip_data",
+          "wrong_calls": 411382,
+          "shots": 1440000,
+          "error_rate": 0.28568194444444445,
+          "error_percent": 28.568194444444444,
+          "wilson_95": [
+            0.2849446907670606,
+            0.2864203415826458
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        }
+      ],
+      "lowest_reported_error_in_this_table": "AlphaQubit 2",
+      "comparison_warning": "Do not infer universal ranking; training access and validation scope differ."
+    },
+    {
+      "experiment_id": "WILLOW-2026-D5-VAL-SAMPLE",
+      "distance": 5,
+      "shots": 9600,
+      "split": "validation sample",
+      "rows": [
+        {
+          "decoder": "AlphaQubit 2",
+          "training_access": "trained_on_chip",
+          "wrong_calls": 1048,
+          "shots": 9600,
+          "error_rate": 0.10916666666666666,
+          "error_percent": 10.916666666666666,
+          "wilson_95": [
+            0.10308413685052499,
+            0.11556185682027688
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Z-QEC Platinum",
+          "training_access": "chip_tuned",
+          "wrong_calls": 1097,
+          "shots": 9600,
+          "error_rate": 0.11427083333333334,
+          "error_percent": 11.427083333333334,
+          "wilson_95": [
+            0.10806051745694416,
+            0.12078972629651515
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Z-QEC Gold",
+          "training_access": "published_noise_file_plus_chip_data",
+          "wrong_calls": 1097,
+          "shots": 9600,
+          "error_rate": 0.11427083333333334,
+          "error_percent": 11.427083333333334,
+          "wilson_95": [
+            0.10806051745694416,
+            0.12078972629651515
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Tesseract calibrated",
+          "training_access": "chip_calibrated",
+          "wrong_calls": 1154,
+          "shots": 9600,
+          "error_rate": 0.12020833333333333,
+          "error_percent": 12.020833333333334,
+          "wilson_95": [
+            0.11385443895186452,
+            0.12686605489774733
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Z-QEC Gold no chip data",
+          "training_access": "no_chip_data",
+          "wrong_calls": 1233,
+          "shots": 9600,
+          "error_rate": 0.1284375,
+          "error_percent": 12.843750000000002,
+          "wilson_95": [
+            0.12189301318170781,
+            0.1352792308011681
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Tesseract SI1000",
+          "training_access": "no_chip_data",
+          "wrong_calls": 1321,
+          "shots": 9600,
+          "error_rate": 0.13760416666666667,
+          "error_percent": 13.760416666666666,
+          "wilson_95": [
+            0.13085798607881466,
+            0.14464025805250724
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        },
+        {
+          "decoder": "Sparse Blossom SI1000",
+          "training_access": "no_chip_data",
+          "wrong_calls": 1593,
+          "shots": 9600,
+          "error_rate": 0.1659375,
+          "error_percent": 16.59375,
+          "wilson_95": [
+            0.15862950736922843,
+            0.17351273722092653
+          ],
+          "evidence": "third-party source-reported counts; interval assumes independent Bernoulli shots"
+        }
+      ],
+      "lowest_reported_error_in_this_table": "AlphaQubit 2",
+      "comparison_warning": "Do not infer universal ranking; training access and validation scope differ."
+    }
+  ],
+  "limitations": [
+    "These are third-party reported scores, not Q-CORE raw-data reproductions.",
+    "d5 table is a sample of validation shots; source warns its rates differ from all-validation-shot tables.",
+    "d3 table is all 1,440,000 d3 validation shots.",
+    "Different training access (chip-trained, chip-tuned, published-noise-only, no chip data) must be stratified.",
+    "Wrong calls are a source-reported count; the exact per-shot dependence and run clustering are not provided here, so Wilson intervals are illustrative binomial intervals only.",
+    "No cross-distance or universal decoder ranking is inferred."
+  ],
+  "qcore_status": "TRANSCRIBED_PUBLIC_SCORE_AUDIT_NOT_RAW_DATA_REPRODUCTION"
+}

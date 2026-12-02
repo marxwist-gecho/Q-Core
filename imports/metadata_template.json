@@ -1,0 +1,18 @@
+{
+  "dataset_id": "DEMO-SYNTHETIC-001",
+  "source_url": "https://example.org/synthetic-demo",
+  "publisher": "Q-CORE test fixture",
+  "license": "CC0 test fixture",
+  "task": "surface-code memory simulation",
+  "qec_mode": "memory",
+  "protocol_id": "demo_protocol_v1",
+  "metric": "logical_error_per_cycle",
+  "unit": "probability/cycle",
+  "evidence_status": "IMPORTED_UNVERIFIED",
+  "value_column": "logical_error",
+  "postselection": "none",
+  "device": "synthetic simulator",
+  "noise_model": "independent depolarizing (synthetic)",
+  "decoder": "minimum-weight (synthetic)",
+  "notes": "Synthetic test fixture only; not a hardware result."
+}

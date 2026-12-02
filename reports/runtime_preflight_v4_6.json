@@ -1,0 +1,27 @@
+{
+  "release": "4.6",
+  "preflight": {
+    "benchmark_executed": false,
+    "evidence_note": "Preflight only. READY means dependencies import; it does not mean the benchmark has executed or passed.",
+    "import_errors": {
+      "pymatching": "No module named 'pymatching'",
+      "stim": "No module named 'stim'"
+    },
+    "missing_packages": [
+      "stim",
+      "pymatching"
+    ],
+    "packages": {
+      "numpy": "2.3.5"
+    },
+    "python_version": "3.13.5",
+    "qualification": "BLOCKED_MISSING_DEPENDENCIES"
+  },
+  "installation_attempt": {
+    "command": "python -m pip install stim pymatching",
+    "result": "FAILED",
+    "reason": "Package index DNS resolution failed in build environment",
+    "benchmark_executed": false
+  },
+  "decision": "Do not run or claim surface-code benchmark until dependencies are available."
+}

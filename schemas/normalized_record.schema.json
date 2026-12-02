@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Q-CORE normalized benchmark record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "dataset_id",
+    "source_file",
+    "source_sha256",
+    "metric",
+    "value",
+    "unit",
+    "task",
+    "qec_mode",
+    "protocol_id",
+    "evidence_status"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "metric": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "task": {
+      "type": "string"
+    },
+    "qec_mode": {
+      "enum": [
+        "detection",
+        "correction",
+        "memory",
+        "logical_gate",
+        "algorithm"
+      ]
+    },
+    "protocol_id": {
+      "type": "string"
+    },
+    "evidence_status": {
+      "enum": [
+        "IMPORTED_UNVERIFIED",
+        "HUMAN_VERIFIED"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,52 @@
+{
+  "paper": "Sivak et al., Reinforcement learning control of quantum error correction",
+  "doi": "10.1038/s41586-026-10759-2",
+  "published": "2026-07-08",
+  "primary_source": "https://www.nature.com/articles/s41586-026-10759-2",
+  "full_text_crosscheck": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13391382/",
+  "headline_logical_error_per_cycle": [
+    {
+      "code": "surface_code",
+      "distance": 7,
+      "decoder": "AlphaQubit 2",
+      "estimate": 0.000772,
+      "standard_uncertainty": 9e-06,
+      "notation": "7.72(9) \u00d7 10^-4",
+      "basis": "average of X and Z logical bases"
+    },
+    {
+      "code": "colour_code",
+      "distance": 5,
+      "decoder": "Tesseract most-likely-error",
+      "estimate": 0.00819,
+      "standard_uncertainty": 0.00014,
+      "notation": "8.19(14) \u00d7 10^-3",
+      "basis": "not stated in abstract; consult full methods"
+    }
+  ],
+  "drift_results": {
+    "rl_steering_alone_stability_improvement_factor": 2.4,
+    "rl_plus_complementary_decoder_steering_stability_improvement_factor": 3.5,
+    "ler_reduction_rl_alone_percent": 24,
+    "ler_reduction_rl_plus_decoder_steering_percent": 31,
+    "stability_metric": "standard deviation of the LER distribution",
+    "context": "Injected drift experiment; do not describe 3.5x as RL-only."
+  },
+  "fine_tuning": {
+    "additional_ler_suppression_approx_percent": 20,
+    "context": "after traditional calibration and human-expert tuning; distance-5 codes"
+  },
+  "rl_method": {
+    "objective": "multi-objective surrogate objective C built from QEC detector events",
+    "factor_graph": "sparse locality structure linking detector factors to relevant control parameters",
+    "optimization": "parameter-exploring policy gradients",
+    "stability_techniques": [
+      "proximal policy optimization (PPO)",
+      "entropy regularization",
+      "replay buffer",
+      "gradient masking for variance reduction"
+    ],
+    "limits": "The paper's custom implementation is proprietary; the supplementary information provides a mathematical description, not the production source code."
+  },
+  "evidence_status": "PAPER_REPORTED_ARITHMETIC_CHECKED_RAW_DATA_PENDING"
+}

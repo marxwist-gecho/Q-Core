@@ -1,0 +1,29 @@
+[
+  {
+    "record_id": "R1-QUARANTINED",
+    "status": "QUARANTINED",
+    "qualification": {
+      "record_id": "R1-QUARANTINED",
+      "eligible": false,
+      "reason": "QUARANTINED"
+    }
+  },
+  {
+    "record_id": "R2-RETAINED-QUALITATIVE",
+    "status": "QUALITATIVE_ONLY",
+    "qualification": {
+      "record_id": "R2-RETAINED-QUALITATIVE",
+      "eligible": false,
+      "reason": "QUALITATIVE_ONLY: report narrative only; no quantitative leaderboard"
+    }
+  },
+  {
+    "record_id": "R3-QUARANTINED",
+    "status": "QUARANTINED",
+    "qualification": {
+      "record_id": "R3-QUARANTINED",
+      "eligible": false,
+      "reason": "QUARANTINED"
+    }
+  }
+]

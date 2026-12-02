@@ -1,0 +1,19 @@
+{
+  "dataset_id": "GOOGLE-WILLOW-RL-QEC-2025-V1",
+  "title": "Data for Reinforcement Learning Control of Quantum Error Correction",
+  "publisher": "Google Quantum AI / Zenodo",
+  "doi": "10.5281/zenodo.17566522",
+  "record_url": "https://zenodo.org/records/17566522",
+  "download_url": "https://zenodo.org/records/17566522/files/google_reinforcement_learning_qec.zip?download=1",
+  "filename": "google_reinforcement_learning_qec.zip",
+  "reported_size_bytes": 134008627,
+  "reported_size_display": "127.8 MB",
+  "md5": "31de3a1130689afddc384e59fec4d1bd",
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "published": "2025-11-11",
+  "description": "Distance-5 surface-code and colour-code quantum-memory experiment datasets executed on Google's Willow superconducting quantum processor.",
+  "status": "PENDING_DOWNLOAD",
+  "source_verification": "Zenodo landing page metadata inspected; archive bytes and internal README not inspected.",
+  "selection_reason": "The 127.8 MB version is a bounded first acquisition target. A newer 7.8 GB version exists and must be treated as a distinct dataset version."
+}

@@ -1,0 +1,171 @@
+{
+  "experiment": "small_graph_exact_decoder_cross_validation",
+  "status": "PASS",
+  "graph_fixture": "5 independent graphlike mechanisms; 3 detectors; 2 logical observables",
+  "reachable_syndromes": 8,
+  "brute_force_vs_dynamic_programming": "identical correction, logical parity, and minimum weight for every reachable syndrome",
+  "methods": [
+    "exhaustive subset enumeration",
+    "syndrome-state dynamic programming"
+  ],
+  "limitations": [
+    "synthetic graph fixture only",
+    "not a surface-code circuit",
+    "not a PyMatching runtime comparison",
+    "no hardware or Willow data"
+  ],
+  "cases": [
+    {
+      "syndrome": [
+        0,
+        0,
+        0
+      ],
+      "correction": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "logical": [
+        0,
+        0
+      ],
+      "weight": 0.0
+    },
+    {
+      "syndrome": [
+        0,
+        0,
+        1
+      ],
+      "correction": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "logical": [
+        1,
+        1
+      ],
+      "weight": 1.734601055
+    },
+    {
+      "syndrome": [
+        0,
+        1,
+        0
+      ],
+      "correction": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "logical": [
+        1,
+        1
+      ],
+      "weight": 3.120895417
+    },
+    {
+      "syndrome": [
+        0,
+        1,
+        1
+      ],
+      "correction": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "logical": [
+        0,
+        0
+      ],
+      "weight": 1.386294361
+    },
+    {
+      "syndrome": [
+        1,
+        0,
+        0
+      ],
+      "correction": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "logical": [
+        0,
+        1
+      ],
+      "weight": 2.586689344
+    },
+    {
+      "syndrome": [
+        1,
+        0,
+        1
+      ],
+      "correction": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "logical": [
+        1,
+        0
+      ],
+      "weight": 3.583518938
+    },
+    {
+      "syndrome": [
+        1,
+        1,
+        0
+      ],
+      "correction": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "logical": [
+        1,
+        0
+      ],
+      "weight": 2.197224577
+    },
+    {
+      "syndrome": [
+        1,
+        1,
+        1
+      ],
+      "correction": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "logical": [
+        0,
+        1
+      ],
+      "weight": 3.931825633
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PENDING_DOWNLOAD",
+  "archive_downloaded": false,
+  "archive_md5_verified": false,
+  "archive_sha256_computed": false,
+  "contents_inspected": false,
+  "raw_reproduction_performed": false,
+  "network_issue_from_previous_release": "DNS resolution failure for zenodo.org",
+  "version_selection": "2.0.0 is required for 2026 surface-code data; v1.0.0 is not an equivalent replacement."
+}
