@@ -1,0 +1,2 @@
+stim>=1.13
+pymatching>=2.1

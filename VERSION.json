@@ -1,0 +1,34 @@
+{
+  "project": "MARX MCOIN Q-CORE 001",
+  "version": "5.4",
+  "milestone": "Remote Benchmark Execution Pipeline",
+  "decision": "REMOTE_EXECUTION_PIPELINE_IMPLEMENTED_STRUCTURAL_TESTS_PASSED_REMOTE_RUN_PENDING",
+  "automated_tests": {
+    "passed": 146,
+    "failed": 0,
+    "errors": 0
+  },
+  "planned_matrix": {
+    "distances": [
+      3,
+      5,
+      7
+    ],
+    "physical_error_rates": [
+      0.001,
+      0.003,
+      0.005
+    ],
+    "cells": 9
+  },
+  "remote_workflow_configured": true,
+  "remote_workflow_triggered": false,
+  "docker_image_built": false,
+  "actual_matrix_cells_executed": 0,
+  "stim_available_local": false,
+  "pymatching_available_local": false,
+  "docker_available_local": false,
+  "podman_available_local": false,
+  "quantum_hardware_evidence": false,
+  "independent_second_implementation_reproduction": false
+}

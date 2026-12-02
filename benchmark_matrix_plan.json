@@ -1,0 +1,100 @@
+{
+  "calibration_role": "diagnostic_only",
+  "cells": [
+    {
+      "calibration_seed": 20261203,
+      "calibration_shots": 2000,
+      "cell_id": "d3_p0.001",
+      "distance": 3,
+      "holdout_seed": 20261204,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.001,
+      "rounds": 3
+    },
+    {
+      "calibration_seed": 20261205,
+      "calibration_shots": 2000,
+      "cell_id": "d3_p0.003",
+      "distance": 3,
+      "holdout_seed": 20261206,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.003,
+      "rounds": 3
+    },
+    {
+      "calibration_seed": 20261207,
+      "calibration_shots": 2000,
+      "cell_id": "d3_p0.005",
+      "distance": 3,
+      "holdout_seed": 20261208,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.005,
+      "rounds": 3
+    },
+    {
+      "calibration_seed": 20261209,
+      "calibration_shots": 2000,
+      "cell_id": "d5_p0.001",
+      "distance": 5,
+      "holdout_seed": 20261210,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.001,
+      "rounds": 5
+    },
+    {
+      "calibration_seed": 20261211,
+      "calibration_shots": 2000,
+      "cell_id": "d5_p0.003",
+      "distance": 5,
+      "holdout_seed": 20261212,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.003,
+      "rounds": 5
+    },
+    {
+      "calibration_seed": 20261213,
+      "calibration_shots": 2000,
+      "cell_id": "d5_p0.005",
+      "distance": 5,
+      "holdout_seed": 20261214,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.005,
+      "rounds": 5
+    },
+    {
+      "calibration_seed": 20261215,
+      "calibration_shots": 2000,
+      "cell_id": "d7_p0.001",
+      "distance": 7,
+      "holdout_seed": 20261216,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.001,
+      "rounds": 7
+    },
+    {
+      "calibration_seed": 20261217,
+      "calibration_shots": 2000,
+      "cell_id": "d7_p0.003",
+      "distance": 7,
+      "holdout_seed": 20261218,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.003,
+      "rounds": 7
+    },
+    {
+      "calibration_seed": 20261219,
+      "calibration_shots": 2000,
+      "cell_id": "d7_p0.005",
+      "distance": 7,
+      "holdout_seed": 20261220,
+      "holdout_shots": 10000,
+      "physical_error_rate": 0.005,
+      "rounds": 7
+    }
+  ],
+  "design": "full_factorial_distance_by_physical_error_rate",
+  "experiment": "stim_rotated_memory_x_pymatching_mwpm",
+  "holdout_role": "primary_scored_sample",
+  "holdout_used_for_tuning": false,
+  "schema_version": "1.0"
+}\n
