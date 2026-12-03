@@ -103,7 +103,7 @@ def analyze_matrix(matrix_dir: str | Path, output_dir: str | Path | None = None)
 
     out = Path(output_dir) if output_dir else root
     out.mkdir(parents=True, exist_ok=True)
-    (out / "matrix_analysis.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    (out / "matrix_analysis.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     with (out / "matrix_results.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
