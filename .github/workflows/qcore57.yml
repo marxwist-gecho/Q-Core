@@ -1,0 +1,75 @@
+name: Q-CORE 5.7 Threshold Estimation
+
+on:
+  workflow_dispatch:
+    inputs:
+      explore_shots:
+        description: Shots per exploratory cell
+        required: true
+        default: "50000"
+      confirm_shots:
+        description: Shots per confirmatory cell
+        required: true
+        default: "100000"
+
+permissions:
+  contents: read
+
+jobs:
+  threshold-estimation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Record environment
+        run: |
+          mkdir -p output
+          {
+            echo "UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "RUNNER_OS=$RUNNER_OS"
+            echo "RUNNER_ARCH=$RUNNER_ARCH"
+            docker version
+          } | tee output/qcore57_runner_environment.txt
+
+      - name: Build pinned Q-CORE runtime
+        run: docker build --pull -t marx-mcoin-qcore:5.7 .
+
+      - name: Execute exploratory and confirmatory threshold scans
+        run: |
+          docker run --rm \
+            -v "$PWD/output:/output" \
+            --entrypoint python \
+            marx-mcoin-qcore:5.7 \
+            scripts/qcore57_threshold_estimation.py \
+            --output /output/qcore57 \
+            --explore-shots "${{ inputs.explore_shots }}" \
+            --confirm-shots "${{ inputs.confirm_shots }}" \
+            --batch-size 5000 \
+            --bootstrap 2000
+
+      - name: Verify evidence manifest
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("output/qcore57")
+          manifest = json.loads((root / "QCORE57_MANIFEST.json").read_text())
+          for name, meta in manifest.items():
+              p = root / name
+              assert p.is_file(), f"missing {name}"
+              assert p.stat().st_size == meta["bytes"], f"size mismatch {name}"
+              assert hashlib.sha256(p.read_bytes()).hexdigest() == meta["sha256"], f"hash mismatch {name}"
+          print("Q-CORE 5.7 evidence manifest: PASS")
+          PY
+
+      - name: Upload Q-CORE 5.7 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qcore-v5.7-threshold-evidence-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 90
