@@ -33,7 +33,7 @@ def environment_record() -> dict[str, Any]:
         "stim": _version("stim"),
         "pymatching": _version("pymatching"),
         "numpy": _version("numpy"),
-        "qcore": "5.0",
+        "qcore": "5.4.1",
     }
 
 
