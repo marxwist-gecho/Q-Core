@@ -14,9 +14,9 @@ benchmark:
 runs-on: ubuntu-latest
 timeout-minutes: 90
 
-steps:
-- name: Check out source
-uses: actions/checkout@v4
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
 
 - name: Build Q-CORE runtime
 run: docker build --pull -t marx-mcoin-qcore:5.4 .
