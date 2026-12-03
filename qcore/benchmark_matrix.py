@@ -121,6 +121,6 @@ def run_matrix(plan: dict[str, Any], output_dir: str | Path) -> dict[str, Any]:
             "confidence intervals quantify binomial sampling uncertainty only",
         ],
     }
-    (root / "matrix_plan.json").write_text(json.dumps(plan, indent=2, sort_keys=True) + "\\n")
-    (root / "matrix_summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\\n")
+    (root / "matrix_plan.json").write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n")
+    (root / "matrix_summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     return summary
