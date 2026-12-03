@@ -56,6 +56,14 @@ jobs:
             marx-mcoin-qcore:5.4 \
             scripts/qcore_independent_reproduction.py \
             --matrix-dir /output/benchmark_matrix
+      
+      - name: Q-CORE 5.5 Independent Decoder Comparison
+        run: |
+          docker run --rm \
+            -v "$PWD/output:/output" \
+            --entrypoint sh \
+            marx-mcoin-qcore:5.4 \
+            -c "python -m pip install --no-cache-dir -r requirements-qcore55.lock && python scripts/qcore55_decoder_comparison.py --matrix-dir /output/benchmark_matrix --shots-per-cell 2000"
 
       - name: Upload benchmark evidence
         if: always()
