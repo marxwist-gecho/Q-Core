@@ -48,6 +48,15 @@ jobs:
             marx-mcoin-qcore:5.4 \
             analyze_benchmark_matrix.py /output/benchmark_matrix --output /output/benchmark_matrix
 
+      - name: Independent deterministic reproduction
+        run: |
+          docker run --rm \
+            -v "$PWD/output:/output" \
+            --entrypoint python \
+            marx-mcoin-qcore:5.4 \
+            scripts/independent_reproduction.py \
+            --matrix-dir /output/benchmark_matrix
+
       - name: Upload benchmark evidence
         if: always()
         uses: actions/upload-artifact@v4
