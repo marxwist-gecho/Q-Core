@@ -1,0 +1,57 @@
+name: Q-CORE 5.6 Statistical Scaling and Noise Robustness
+
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: Shots per basis/distance/noise cell
+        required: true
+        default: '100000'
+      batch_size:
+        description: Maximum samples held in memory per batch
+        required: true
+        default: '5000'
+
+permissions:
+  contents: read
+
+jobs:
+  scaling-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Record runner environment
+        run: |
+          mkdir -p output
+          {
+            echo "UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "RUNNER_OS=$RUNNER_OS"
+            echo "RUNNER_ARCH=$RUNNER_ARCH"
+            docker version
+          } | tee output/qcore56_runner_environment.txt
+
+      - name: Build pinned Q-CORE runtime
+        run: docker build --pull -t marx-mcoin-qcore:5.4 .
+
+      - name: Execute Q-CORE 5.6 scaling matrix
+        run: |
+          docker run --rm \
+            -v "$PWD/output:/output" \
+            --entrypoint python \
+            marx-mcoin-qcore:5.4 \
+            scripts/qcore56_scaling_benchmark.py \
+            --output /output/qcore56 \
+            --shots "${{ inputs.shots }}" \
+            --batch-size "${{ inputs.batch_size }}"
+
+      - name: Upload Q-CORE 5.6 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qcore-v5.6-scaling-evidence-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 90
