@@ -177,7 +177,7 @@ def run_reproduction(output_dir: str | Path, **benchmark_args) -> dict[str, Any]
     }
 
     result_path = out / "benchmark_result.json"
-    result_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\\n")
+    result_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     audit = audit_benchmark_result(result)
     audit_path = out / "independent_audit.json"
     audit_path.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\\n")
