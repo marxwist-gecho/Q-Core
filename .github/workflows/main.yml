@@ -1,0 +1,58 @@
+
+name: Q-CORE v5.4 Remote Execution
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "qcore-v5.4*"
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Record runner environment
+        run: |
+          mkdir -p output
+          {
+            echo "UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "RUNNER_OS=$RUNNER_OS"
+            echo "RUNNER_ARCH=$RUNNER_ARCH"
+            docker version
+          } | tee output/runner_environment.txt
+
+      - name: Build Q-CORE runtime
+        run: docker build --pull -t marx-mcoin-qcore:5.4 .
+
+      - name: Execute benchmark matrix
+        run: |
+          docker run --rm \
+            -v "$PWD/output:/output" \
+            --entrypoint python \
+            marx-mcoin-qcore:5.4 \
+            run_benchmark_matrix.py --run --output /output/benchmark_matrix
+
+      - name: Analyze benchmark evidence
+        run: |
+          docker run --rm \
+            -v "$PWD/output:/output" \
+            --entrypoint python \
+            marx-mcoin-qcore:5.4 \
+            analyze_benchmark_matrix.py /output/benchmark_matrix --output /output/benchmark_matrix
+
+      - name: Upload benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qcore-v5.4-evidence-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 90
