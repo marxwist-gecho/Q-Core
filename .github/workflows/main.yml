@@ -54,7 +54,7 @@ jobs:
             -v "$PWD/output:/output" \
             --entrypoint python \
             marx-mcoin-qcore:5.4 \
-            scripts/independent_reproduction.py \
+            scripts/qcore_independent_reproduction.py \
             --matrix-dir /output/benchmark_matrix
 
       - name: Upload benchmark evidence
