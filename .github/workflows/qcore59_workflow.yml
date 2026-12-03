@@ -1,0 +1,55 @@
+name: Q-CORE 5.9 Robustness and Independent Statistical Audit
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: Shots per cell for fresh 5.8 matrix
+        required: true
+        default: "50000"
+      bootstrap:
+        description: Independent audit bootstrap replicates
+        required: true
+        default: "2000"
+permissions:
+  contents: read
+jobs:
+  robustness-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Record environment
+        run: |
+          mkdir -p output
+          { echo "UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"; echo "RUNNER_OS=$RUNNER_OS"; echo "RUNNER_ARCH=$RUNNER_ARCH"; docker version; } | tee output/qcore59_runner_environment.txt
+      - name: Build Q-CORE runtime
+        run: docker build --pull -t marx-mcoin-qcore:5.9 .
+      - name: Regenerate Q-CORE 5.8 evidence matrix
+        run: |
+          docker run --rm -v "$PWD/output:/output" --entrypoint python marx-mcoin-qcore:5.9 scripts/qcore58_finite_size_scaling.py --output /output/qcore58 --shots "${{ inputs.shots }}" --batch-size 5000 --bootstrap 2000
+      - name: Independently audit raw results and crossing behaviour
+        run: |
+          docker run --rm -v "$PWD/output:/output" --entrypoint python marx-mcoin-qcore:5.9 scripts/qcore59_independent_audit.py --input /output/qcore58 --output /output/qcore59_audit --bootstrap "${{ inputs.bootstrap }}"
+      - name: Verify source and audit manifests
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          for root,name in [(Path("output/qcore58"),"QCORE58_MANIFEST.json"),(Path("output/qcore59_audit"),"QCORE59_AUDIT_MANIFEST.json")]:
+              if not (root/name).exists(): raise SystemExit(f"Missing manifest: {root/name}")
+              for filename,meta in json.loads((root/name).read_text()).items():
+                  p=root/filename
+                  assert p.is_file() and p.stat().st_size==meta["bytes"]
+                  assert hashlib.sha256(p.read_bytes()).hexdigest()==meta["sha256"]
+          print("Q-CORE 5.9 evidence manifests: PASS")
+          PY
+      - name: Upload Q-CORE 5.9 audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qcore-v5.9-robustness-audit-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 90
