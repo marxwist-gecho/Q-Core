@@ -180,13 +180,13 @@ def run_reproduction(output_dir: str | Path, **benchmark_args) -> dict[str, Any]
     result_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     audit = audit_benchmark_result(result)
     audit_path = out / "independent_audit.json"
-    audit_path.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\\n")
+    audit_path.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
 
     manifest = {}
     for file in (raw_path, result_path, audit_path):
         manifest[file.name] = {"sha256": sha256_file(file), "bytes": file.stat().st_size}
     manifest_path = out / "ARTIFACT_MANIFEST.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\\n")
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
 
     return {"result": result, "audit": audit, "artifacts": manifest}
 
